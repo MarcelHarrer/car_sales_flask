@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Add Sale - Car Sales Shop{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <h2>Add New Sale</h2>
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            
+            <div class="mb-3">
+                {{ form.car_model.label(class="form-label") }}
+                {{ form.car_model(class="form-control" + (" is-invalid" if form.car_model.errors else "")) }}
+                {% if form.car_model.errors %}
+                    <div class="invalid-feedback">
+                        {% for error in form.car_model.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="mb-3">
+                {{ form.price.label(class="form-label") }}
+                {{ form.price(class="form-control" + (" is-invalid" if form.price.errors else "")) }}
+                {% if form.price.errors %}
+                    <div class="invalid-feedback">
+                        {% for error in form.price.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="mb-3">
+                {{ form.sale_date.label(class="form-label") }}
+                {{ form.sale_date(class="form-control" + (" is-invalid" if form.sale_date.errors else "")) }}
+                {% if form.sale_date.errors %}
+                    <div class="invalid-feedback">
+                        {% for error in form.sale_date.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="mb-3">
+                {{ form.customer_id.label(class="form-label") }}
+                {{ form.customer_id(class="form-select" + (" is-invalid" if form.customer_id.errors else "")) }}
+                {% if form.customer_id.errors %}
+                    <div class="invalid-feedback">
+                        {% for error in form.customer_id.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                {% if not form.customer_id.choices %}
+                    <div class="form-text">
+                        <small>No customers available. <a href="{{ url_for('customers.add_customer') }}">Add a customer first</a>.</small>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <a href="{{ url_for('sales.list_sales') }}" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary" {% if not form.customer_id.choices %}disabled{% endif %}>Add Sale</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
